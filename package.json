@@ -35,6 +35,7 @@
     "marked": "^18.0.6",
     "next": "^16.4.3",
     "next-auth": "^5.0.0-beta.32",
+    "openmeteo": "^1.2.3",
     "otplib": "^13.5.0",
     "protobufjs": "^8.8.1",
     "qrcode": "^1.5.4",

@@ -13,6 +13,7 @@ import { date, z } from 'zod';
 import { openai } from '@ai-sdk/openai';
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
 import { getWeather } from "../../lib/weather";
+import { weatherForecastTools } from '@/mcps/getWeatherForecast';;
 import { getCoordinates } from "../../lib/cities";
 import { getTimezone } from '@/app/lib/timezones';
 import { db } from '@/app/lib/db';
@@ -88,8 +89,13 @@ export async function POST(req: Request) {
 
 
   const systemPrompt = `Oggi è ${today.toISOString()} e l'utente si trova a: latitudine ${coordinates?.lat} e longitudine ${coordinates?.lng}.
-${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente conciso, colloquiale e naturale, evitando elenchi puntati lunghi o Markdown complesso. Per qualsiasi operazione " +
-      "richiesta sui repository devi  utilizzare esclusivamente githubTools. Se ci sono errori su github devi mostrarli a video nella risposta. Per richieste di creazione contenuti usa il tool mcpClientContentful.Se devi fare un deploy su Vercel usa il tool vercelTools.Se vuoi sapere dove si trova un autobus chiama il tool busArrivalTools. Lo stopid della fermata lo ricavi dal tool busStopName" : ""}`;
+${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente conciso," + 
+                  "colloquiale e naturale, evitando elenchi puntati lunghi o Markdown complesso. Per qualsiasi operazione " +
+                  "richiesta sui repository devi  utilizzare esclusivamente githubTools." +
+                  "Se ci sono errori su github devi mostrarli a video nella risposta. Per richieste di creazione contenuti usa il tool mcpClientContentful."+
+                  "Se viene chiesta la temperatura di oggi utilizza il tool weather"+
+                  "Se chiedi previsioni meteo per un dato luogo calcola latitudine e longitudine  e poi utilizza il tool weatherForecastTools." +
+                  "Se devi fare un deploy su Vercel usa il tool vercelTools.Se vuoi sapere dove si trova un autobus chiama il tool busArrivalTools. Lo stopid della fermata lo ricavi dal tool busStopName" : ""}`;
 
 
 
@@ -109,6 +115,7 @@ ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente co
       ...(isMe ? othertoolsgithub : ({})),
       ...(isMe ? vercelTools : ({})),
       ...busArrivalTools,
+      ...weatherForecastTools,
       getCityFromCoordinates: tool({
         description: 'Converte le coordinate di latitudine e longitudine nel nome di una città reale. se non valorizzate trova la città in cui ci si trova e indirizzo esatto',
         inputSchema: z.object({
@@ -206,8 +213,8 @@ ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente co
         description: `Determina il codice della fermata stopId a partire dal suo nome`,
         inputSchema: z.object({
           nomeFermata: z.string().describe("Nome della fermata dell'autobus"),
-          }),
-          execute: async (nomeFermata) => {
+        }),
+        execute: async (nomeFermata) => {
           //console.log("nome fermata bus");
           const response = await fs.readFile(process.cwd() + '/mcps/stops.txt', 'utf8');;
 
@@ -299,7 +306,7 @@ ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente co
             out center;
           `;
 
-         // const url = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
+          // const url = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
           //  console.log("url",url);
           const response = await fetch("https://overpass-api.de/api/interpreter", {
             signal: AbortSignal.timeout(180000),
@@ -332,7 +339,7 @@ ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente co
               lat: el.lat ?? el.center?.lat,
               lon: el.lon ?? el.center?.lon,
               name: el.tags?.name || 'Parcheggio Generico',
-              type: el.type==="underground"? 'Sotterraneo' : 'In superficie/su strada'
+              type: el.type === "underground" ? 'Sotterraneo' : 'In superficie/su strada'
             }))
             .filter((el: any) => el.lat && el.lon);
           console.log("locations", locations);
@@ -473,7 +480,7 @@ ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente co
       }),
     },
 
-   
+
   });
   // Chiude il processo npx al termine dello streaming per non lasciare processi appesi
 
