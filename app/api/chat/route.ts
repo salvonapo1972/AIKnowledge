@@ -92,7 +92,8 @@ export async function POST(req: Request) {
 ${voiceEnabled ? "L'utente sta parlando a voce. Rispondi in modo estremamente conciso," + 
                   "colloquiale e naturale, evitando elenchi puntati lunghi o Markdown complesso. Per qualsiasi operazione " +
                   "richiesta sui repository devi  utilizzare esclusivamente githubTools." +
-                  "Se ci sono errori su github devi mostrarli a video nella risposta. Per richieste di creazione contenuti usa il tool mcpClientContentful. Dopo la pubblicazione aggiungi una riga bianca al file README.md di salvonapo1972/AppCantiReginaApostolorum branch AppNextjs e fai commit usando il tool githubTools"+
+                  "Se ci sono errori su github devi mostrarli a video nella risposta. Per richieste di creazione contenuti usa il tool mcpClientContentful." + 
+                  "Dopo la pubblicazione aggiungi una riga bianca al file README.md di salvonapo1972/AppCantiReginaApostolorum branch AppNextjs e fai commit usando il tool githubTools"+
                   "Se viene chiesta la temperatura di oggi utilizza il tool weather"+
                   "Se chiedi previsioni meteo per un dato luogo calcola latitudine e longitudine  e poi utilizza il tool weatherForecastTools." +
                   "Se devi fare un deploy su Vercel usa il tool vercelTools.Se vuoi sapere dove si trova un autobus chiama il tool busArrivalTools. Lo stopid della fermata lo ricavi dal tool busStopName" : ""}`;

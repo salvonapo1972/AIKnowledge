@@ -274,10 +274,10 @@ export default function ChatWidget() {
           className="p-3 bg-white dark:bg-zinc-900 border-t border-zinc-100 dark:border-zinc-800 flex-shrink-0"
         >
           <div className="flex gap-2 bg-zinc-100 dark:bg-zinc-950 p-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white dark:focus-within:bg-zinc-900 transition-all">
-            <input
+            <textarea
               className="flex-1 px-2 bg-transparent outline-none text-xs text-zinc-800 dark:text-zinc-200 font-semibold"
               value={input}
-              placeholder="scrivi qualcosa o usa il microfono..."
+              placeholder="scrivi qualcosa oppure usa il microfono..."
               onChange={e => setInput(e.target.value)}
             />
              {/* Pulsante Microfono Vocale */}

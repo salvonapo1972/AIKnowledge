@@ -250,8 +250,7 @@ export default function ChatPage() {
                 Benvenuto nella chat!
               </p>
               <p>
-                Puoi chiedermi notizie, temperature, situazione terremoti e la
-                scaletta dei canti per la messa domenicale.
+                Puoi chiedermi notizie, temperature, situazione terremoti,tempi di arrivo bus a Roma, parcheggi rispetto a dove ti trovi.
               </p>
             </div>
           )}
@@ -378,14 +377,13 @@ export default function ChatPage() {
               sendMessage({ text: input });
               setInput("");
             }}
-            className="flex gap-2"
+            className="flex gap-2 flex-wrap"
           >
-            <input
-              type="text"
+            <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Scrivi un messaggio o usa il microfono"
-              className="flex-1 px-4 py-3 bg-zinc-100 dark:bg-zinc-800 border-none rounded-xl text-base text-zinc-800 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              placeholder="Scrivi un messaggio oppure usa il microfono"
+              className="resize-none flex-1 px-4 py-3 bg-zinc-100 dark:bg-zinc-800 border-none rounded-xl text-base text-zinc-800 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             />
             {/* Pulsante Microfono Vocale */}
             <button
