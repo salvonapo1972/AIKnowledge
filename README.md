@@ -47,9 +47,9 @@ Applicazione web di knowledge base e assistente AI, realizzata con Next.js. Offr
 - `npm run lint` — esegue ESLint.
 - `npm run ingest -- <knowledge-id> <file>` — avvia l'ingestion di un PDF tramite `ingestion/run-ingestion.tsx`.
 
-L'ingestion estrae il testo dal PDF, lo divide in frammenti, genera embedding e li salva nella tabella `document_sections` del database. Prima di eseguirla, verifica il percorso PDF previsto nello script: attualmente è impostato sul percorso Windows `D:/Progetti/NextJs/`. L'operazione elimina i frammenti esistenti per il `knowledge-id` indicato prima di inserirne di nuovi.
+L'ingestion estrae il testo dal PDF, lo divide in frammenti, genera embedding e li salva nella tabella `document_sections` del database. Prima di eseguirla, verificare il percorso PDF previsto nello script.
 
-È disponibile anche `ingestion/run-ingestion-html.tsx` per importare dati da una pagina HTML; lo script accetta come argomenti un ID knowledge e un URL. Verifica che database e schema siano pronti prima di avviarlo.
+È disponibile anche `ingestion/run-ingestion-html.tsx` per importare dati da una pagina HTML; lo script accetta come argomenti un ID knowledge e un URL.
 
 ## Struttura del progetto
 
