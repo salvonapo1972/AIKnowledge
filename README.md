@@ -61,5 +61,5 @@ L'ingestion estrae il testo dal PDF, lo divide in frammenti, genera embedding e 
 
 ## Deploy
 
-Il file `netlify.toml` configura Netlify per eseguire `npm run build` e pubblicare `.next`. Imposta nel provider di deploy le stesse variabili d'ambiente richieste in locale.
+Eseguire il comando. `npm run build` per compilare il progetto e procedere alla pubblicazione.Vercel è  l'infrastruttura di deploy e CI/CD utilizzata.
 
